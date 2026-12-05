@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{{DESCRIPTION}}"><title>Asteroid Flyby Discovery Timelines · CoolCode</title>
-<link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="./style.css?v=2"><script type="module" src="./app.mjs?v=2"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/flybyfiles/">
 </head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a><header><a href="https://coolcode.ca/">← CoolCode</a><a href="{{SOURCE_URL}}">Source &amp; guide ↗</a></header>
@@ -10,7 +10,7 @@
     <div>
       <h1>{{TITLE}}</h1>
       <p class="lead">{{DESCRIPTION}}</p>
-      <p class="context">An older photograph can enter an orbit calculation years after it was taken. Compare the earliest image in each asteroid’s current orbit with when observers recognized it.</p>
+      <p class="context">Try <a href="?pass=2020+CD3%402019-04-04#pass">a temporary moon that passed twice</a>, <a href="?pass=2025+TF%402025-10-01#pass">a pass over Antarctica</a> or <a href="?pass=2024+MK%402024-06-29#pass">a photograph taken a decade before discovery</a>.</p>
       <p class="meta" id="meta"></p>
     </div>
     <figure class="radar">
@@ -19,9 +19,20 @@
     </figure>
   </div>
 <p id="loading" role="status">Loading the published records…</p><noscript>Enable JavaScript to explore the records. The source guide links the datasets.</noscript>
-<div class="controls">
+<p id="scope"></p>
+<div class="controls" id="filters">
+  <label>Find a pass<input type="search" id="query" placeholder="Try 2020 CD3 or 2025-10"></label>
   <label>First observation vs. flyby<select id="kind"></select></label>
+  <label>Order by<select id="order"><option value="featured">Featured first</option><option value="near">Closest first</option><option value="new">Newest first</option><option value="fast">Fastest first</option></select></label>
   <label>Encounter<select id="object"></select></label>
+  <label class="check"><input type="checkbox" id="reviewed"> With discovery accounts</label>
+  <button type="button" id="reset">Reset filters</button>
 </div>
-<section><h2 id="name"></h2><p class="finding" id="result" aria-live="polite"></p><p id="evidence"></p><p><a id="discovery-report">Read the discovery account ↗</a></p><div class="table" id="facts"></div><p class="sources"><a href="https://ssd-api.jpl.nasa.gov/doc/cad.html" id="cad">Encounter record ↗</a><a href="https://ssd-api.jpl.nasa.gov/doc/sbdb.html" id="orbit">Orbit and discovery metadata ↗</a></p></section>
-<section><h2>Compare the encounters</h2><p id="sample-result"></p><div class="table" id="rows"></div><p>Distances run from Earth’s centre to the asteroid’s centre. Date labels compare the day in JPL’s first-observation field with the encounter’s TDB calendar day. The first observation used in a current orbit can be an image identified later. The 2020 QG discovery account supplies separate evidence with hour precision.</p><p class="sources"><a href="https://www.jpl.nasa.gov/news/tiny-asteroid-buzzes-by-earth-the-closest-flyby-on-record/" id="account">2020 QG discovery account ↗</a></p></section></main><footer>Part of <a href="https://coolcode.ca/">CoolCode</a> · <a href="./data/edition.json" download>Download this edition (.json)</a> <a href="https://coolcode.ca/report/?tool=flybyfiles" referrerpolicy="no-referrer">Report an issue</a></footer></body></html>
+<p id="matches" role="status"></p>
+<section id="pass"><h2 id="name" tabindex="-1"></h2><a id="permalink">Link to this flyby</a><p class="finding" id="result" aria-live="polite"></p><p id="evidence"></p><p><a id="discovery-report">Read the discovery account ↗</a></p><figure class="scale">
+  <strong id="distance"></strong>
+  <div class="ruler" aria-hidden="true"><span id="earth"></span><span id="range"></span><span id="marker"></span></div>
+  <div class="ends"><span>Earth’s centre</span><span id="limit"></span></div>
+  <figcaption>Blue marks the first Earth radius (about 6,371 km). The orange line marks the nominal pass distance. A horizontal purple band shows JPL’s 3σ range when it is wide enough to see. The scale adjusts for wider passes.</figcaption>
+</figure><div class="table" id="facts"></div><p class="sources"><a href="https://ssd-api.jpl.nasa.gov/doc/cad.html" id="cad">Encounter record ↗</a><a href="https://ssd-api.jpl.nasa.gov/doc/sbdb.html" id="orbit">Orbit and discovery metadata ↗</a></p></section>
+<section id="compare"><h2>Compare the encounters</h2><p id="breakdown"></p><p id="sample-result"></p><div class="table" id="rows" tabindex="0" role="region" aria-label="Matching encounters, scroll for more columns"></div><p><a href="#filters">Back to filters ↑</a></p><p>Distances run from Earth’s centre to the asteroid’s centre. Date labels compare the day in JPL’s first-observation field with the encounter’s TDB calendar day. The first observation used in a current orbit can be an image identified later. A same-day match leaves the order unknown unless an independent account gives more detail.</p><p class="sources"><a href="https://www.jpl.nasa.gov/news/tiny-asteroid-buzzes-by-earth-the-closest-flyby-on-record/" id="account">2020 QG discovery account ↗</a><a id="survey">Full JPL close-pass query ↗</a></p></section></main><footer>Part of <a href="https://coolcode.ca/">CoolCode</a> · <a href="./data/edition.json" download>Download this edition (.json)</a> <a href="https://coolcode.ca/report/?tool=flybyfiles" referrerpolicy="no-referrer">Report an issue</a></footer></body></html>

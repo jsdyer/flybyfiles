@@ -1,7 +1,7 @@
 {
   "id": "flybyfiles",
   "title": "Flyby Files",
-  "description": "See which of six close-passing asteroids astronomers discovered before the flyby, and when old images changed the record.",
+  "description": "Explore close asteroid passes by date, distance and speed. Compare the earliest observation in each orbit with published discovery accounts.",
   "category": "field-kit",
   "tags": [
     "asteroids",
@@ -15,7 +15,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "JPL’s encounter and orbit records give passage times, distances and first observation dates for selected near-Earth asteroids.",
+    "detail": "Monthly JPL records cover Earth passes within 0.0002 au since 2000, plus selected wider encounters. Linked reports document discovery timing for a subset.",
     "cadence": "Monthly",
     "probes": [
       {

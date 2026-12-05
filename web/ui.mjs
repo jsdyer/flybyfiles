@@ -15,7 +15,7 @@ export function table(id, headings, records) {
 export function source(id,url){const a=el(id);if(new URL(url).protocol==='https:') a.href=url;}
 export async function start(run) {
   try {
-    const res=await fetch('./data/edition.json');
+    const res=await fetch('./data/edition.json?v=2');
     if(!res.ok) throw Error('snapshot');
     const data=await res.json();
     el('meta').textContent=data.coverage+' · Retrieved '+data.retrieved;
