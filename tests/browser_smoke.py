@@ -30,6 +30,8 @@ def main():
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.locator('#loading').wait_for(state='hidden')
+                radar = page.locator('.radar img')
+                assert radar.evaluate('image => image.complete && image.naturalWidth > 0')
                 assert 'six hours' in page.locator('#evidence').inner_text()
                 page.locator('#kind').select_option('After')
                 assert page.locator('#name').inner_text() == '2020 VT4'
@@ -44,6 +46,8 @@ def main():
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                page.set_viewport_size({"width": 320, "height": 700})
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, filters, source evidence and mobile layout")
