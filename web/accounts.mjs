@@ -1,5 +1,6 @@
 export const accounts = {
   "2020 QG@2020-08-16": {
+    "sameDayDiscovery": true,
     "timing": "After",
     "detail": "JPL dates the discovery image to about six hours after the asteroid passed Earth. Both events fall on the same calendar day.",
     "source": "https://www.jpl.nasa.gov/news/tiny-asteroid-buzzes-by-earth-the-closest-flyby-on-record/"

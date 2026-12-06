@@ -8,7 +8,7 @@ test('labels compare dates without inventing same-day ordering',()=>{
 });
 
 import {readFileSync} from 'node:fs';
-import {key,selectRows} from '../web/model.mjs';
+import {key,selectRows,examples} from '../web/model.mjs';
 import {accounts} from '../web/accounts.mjs';
 const edition=JSON.parse(readFileSync(new URL('../web/data/edition.json',import.meta.url)));
 test('published encounters are distinct and every reviewed account matches a specific pass',()=>{
@@ -21,4 +21,17 @@ test('two passes by the same object stay selectable and sort independently',()=>
   const hits=selectRows(edition.rows,{query:'2020cd3',kind:'All',order:'near',reviewed:true},accounts);
   assert.deepEqual(hits.map(key),['2020 CD3@2019-04-04','2020 CD3@2018-05-09']);
   assert.equal(selectRows(hits,{query:'2018-05',kind:'Same day',order:'new'},accounts).length,1);
+});
+
+test('question links follow the edition and only claim discovery timing with evidence',()=>{
+  const closer={...edition.rows[0],name:'Synthetic',distance:Math.min(...edition.rows.map(row=>row.distance))/2};
+  const rows=[...edition.rows,closer];
+  const picks=examples(rows,accounts).map(([,row])=>row);
+  assert.equal(picks[0],closer);
+  assert.equal(accounts[key(picks[1])].timing,'Before');
+  assert.equal(key(picks[2]),'2020 QG@2020-08-16');
+  assert.equal(accounts[key(picks[3])].timing,'After');
+  assert.ok(relativeDay(picks[3].first,picks[3].passTime).days<0);
+  assert.equal(examples(rows,{}).length,1);
+  assert.deepEqual(examples([],accounts),[]);
 });

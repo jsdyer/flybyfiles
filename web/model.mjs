@@ -17,3 +17,18 @@ export function selectRows(rows,{query,kind,order,reviewed},accounts){
   if(order==='fast') selected.sort((a,b)=>b.speed-a.speed);
   return selected;
 }
+
+// Choose from the loaded edition so a new closest pass appears automatically.
+export function examples(rows, accounts) {
+  const reviewed = rows.filter(row => accounts[key(row)]);
+  const choices = [
+    ['Which pass came closest?', [...rows].sort((a,b) => a.distance-b.distance)[0]],
+    ['Which asteroid was known in advance?', reviewed.find(row => accounts[key(row)].timing === 'Before')],
+    ['Can a same-day discovery be late?', reviewed.find(row =>
+      accounts[key(row)].timing === 'After' && relativeDay(row.first,row.passTime).days === 0 &&
+      accounts[key(row)].sameDayDiscovery)],
+    ['Can an old image predate discovery?', reviewed.find(row =>
+      accounts[key(row)].timing === 'After' && relativeDay(row.first,row.passTime).days < 0)]
+  ];
+  return choices.filter(([,row]) => row);
+}

@@ -66,6 +66,26 @@ def main():
                 page.locator('#order').select_option('near')
                 distances = [int(v.replace(',', '')) for v in page.locator('#rows td:nth-child(3)').all_text_contents()]
                 assert distances == sorted(distances)
+                assert page.locator('#examples a').count() == 4
+                page.locator('#examples a').nth(2).click()
+                page.locator('#loading').wait_for(state='hidden')
+                assert 'after closest approach' in page.locator('#verdict').inner_text()
+                assert '2,946 km' in page.locator('#height').inner_text()
+                assert 'dates alone' in page.locator('#meaning').inner_text()
+                assert page.evaluate("document.activeElement.id") == 'name'
+                page.locator('#query').fill('nothing matches')
+                page.locator('#examples a').nth(2).click()
+                assert page.locator('#pass').is_visible()
+                page.locator('#examples a').last.click()
+                page.locator('#loading').wait_for(state='hidden')
+                assert 'earlier image' in page.locator('#meaning').inner_text()
+                page.locator('#other-passes a').click()
+                page.locator('#loading').wait_for(state='hidden')
+                assert '2018-05-09' in page.locator('#name').inner_text()
+                page.locator('#object').select_option('2025 UC11@2025-10-30')
+                assert 'haven’t checked' in page.locator('#verdict').inner_text()
+                assert page.locator('#discovery-report').is_hidden()
+                assert page.locator('#other-passes').is_hidden()
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, filters, source evidence and mobile layout")

@@ -82,3 +82,21 @@ header {
 #rows td:nth-child(2),#rows td:nth-child(5) { white-space:nowrap }
 #rows a { display:inline-block; padding:.25rem 0 }
 #range { position:absolute; top:.25rem; height:.5rem; background:var(--accent) }
+
+.intro{padding-block:1.25rem}
+.intro h1{font-size:clamp(2.7rem,6vw,4.4rem)}
+#examples,.dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.7rem}
+#examples[hidden]{display:none}
+#examples a{display:block;padding:.75rem 1rem;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:.35rem;font-size:.93rem}
+#examples strong{display:block;margin-bottom:.3rem;font-size:1.02rem}
+#examples a:hover{background:#f1e7f1}
+.answer{border-left:4px solid var(--accent);padding:.9rem clamp(.8rem,2vw,1.4rem);margin:1rem 0;background:var(--panel)}
+.answer h3{margin:.2rem 0;color:var(--accent);font:700 clamp(1.2rem,3vw,1.7rem)/1.2 system-ui,sans-serif}
+.answer p{margin:.5rem 0;max-width:76ch}
+.dates div{border-top:1px solid var(--line);padding-top:.55rem}
+.dates dt{font-size:.9rem;color:var(--muted)}
+.dates dd{margin:0;font-weight:700}
+#result{font-weight:650}
+#height{max-width:74ch}
+#examples a,#other-passes{overflow-wrap:anywhere}
+@media(max-width:34rem){#examples{gap:.4rem}#examples a{padding:.55rem .75rem}#examples strong{margin:0}}

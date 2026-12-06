@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{{DESCRIPTION}}"><title>Asteroid Flyby Discovery Timelines · CoolCode</title>
-<link rel="stylesheet" href="./style.css?v=2"><script type="module" src="./app.mjs?v=2"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="./style.css?v=3"><script type="module" src="./app.mjs?v=3"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/flybyfiles/">
 </head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a><header><a href="https://coolcode.ca/">← CoolCode</a><a href="{{SOURCE_URL}}">Source &amp; guide ↗</a></header>
@@ -9,8 +9,8 @@
   <div class="intro">
     <div>
       <h1>{{TITLE}}</h1>
-      <p class="lead">{{DESCRIPTION}}</p>
-      <p class="context">Try <a href="?pass=2020+CD3%402019-04-04#pass">a temporary moon that passed twice</a>, <a href="?pass=2025+TF%402025-10-01#pass">a pass over Antarctica</a> or <a href="?pass=2024+MK%402024-06-29#pass">a photograph taken a decade before discovery</a>.</p>
+      <p class="lead"><strong>Did astronomers discover the asteroid before it flew past Earth?</strong></p>
+      <p class="context">A telescope can photograph an asteroid years before anyone spots it in the image. Choose a flyby to compare the earliest measurement, the closest pass and what observers knew at the time.</p>
       <p class="meta" id="meta"></p>
     </div>
     <figure class="radar">
@@ -19,20 +19,35 @@
     </figure>
   </div>
 <p id="loading" role="status">Loading the published records…</p><noscript>Enable JavaScript to explore the records. The source guide links the datasets.</noscript>
-<p id="scope"></p>
+<nav id="examples" aria-label="Explore a flyby" hidden></nav>
+<p class="context">More stories · <a href="?pass=2020+CD3%402019-04-04#pass">a temporary moon that passed twice</a>, <a href="?pass=2025+TF%402025-10-01#pass">a pass over Antarctica</a> or <a href="?pass=2024+MK%402024-06-29#pass">the earlier image of 2024 MK</a>.</p>
+<p><a href="#pass">Read the selected flyby ↓</a> · <a href="#compare">Compare passes ↓</a></p>
+<details><summary>Which flybys are included?</summary><p id="scope"></p><p>Each row represents one pass. The same asteroid can appear more than once. These historical records cannot predict the next close approach or tell us how often astronomers spot asteroids in advance.</p></details>
+<p id="filter-help">Search by asteroid or date, or pick a pass under Encounter. The timing filter uses the earliest measurement in the current orbit. Tick “With discovery accounts” to see only passes with a separate published account.</p>
 <div class="controls" id="filters">
   <label>Find a pass<input type="search" id="query" placeholder="Try 2020 CD3 or 2025-10"></label>
-  <label>First observation vs. flyby<select id="kind"></select></label>
+  <label>Earliest measurement vs. pass<select id="kind" aria-describedby="filter-help"></select></label>
   <label>Order by<select id="order"><option value="featured">Featured first</option><option value="near">Closest first</option><option value="new">Newest first</option><option value="fast">Fastest first</option></select></label>
   <label>Encounter<select id="object"></select></label>
   <label class="check"><input type="checkbox" id="reviewed"> With discovery accounts</label>
   <button type="button" id="reset">Reset filters</button>
 </div>
 <p id="matches" role="status"></p>
-<section id="pass"><h2 id="name" tabindex="-1"></h2><a id="permalink">Link to this flyby</a><p class="finding" id="result" aria-live="polite"></p><p id="evidence"></p><p><a id="discovery-report">Read the discovery account ↗</a></p><figure class="scale">
+<section id="pass"><h2 id="name" tabindex="-1"></h2><a id="permalink">Link to this flyby</a>
+<div class="answer" aria-live="polite" aria-atomic="true">
+  <h3 id="verdict"></h3><p id="evidence"></p>
+  <p><a id="discovery-report">Read the discovery account ↗</a></p>
+  <dl class="dates"><div><dt>Earliest measurement used today</dt><dd id="first-date"></dd></div>
+    <div><dt>Closest approach to Earth</dt><dd id="pass-date"></dd></div></dl>
+  <p id="result"></p><p id="meaning"></p>
+</div>
+<p id="other-passes" hidden></p>
+<h3>How close did it come?</h3><p id="height"></p><figure class="scale">
   <strong id="distance"></strong>
   <div class="ruler" aria-hidden="true"><span id="earth"></span><span id="range"></span><span id="marker"></span></div>
   <div class="ends"><span>Earth’s centre</span><span id="limit"></span></div>
-  <figcaption>Blue marks the first Earth radius (about 6,371 km). The orange line marks the nominal pass distance. A horizontal purple band shows JPL’s 3σ range when it is wide enough to see. The scale adjusts for wider passes.</figcaption>
-</figure><div class="table" id="facts"></div><p class="sources"><a href="https://ssd-api.jpl.nasa.gov/doc/cad.html" id="cad">Encounter record ↗</a><a href="https://ssd-api.jpl.nasa.gov/doc/sbdb.html" id="orbit">Orbit and discovery metadata ↗</a></p></section>
-<section id="compare"><h2>Compare the encounters</h2><p id="breakdown"></p><p id="sample-result"></p><div class="table" id="rows" tabindex="0" role="region" aria-label="Matching encounters, scroll for more columns"></div><p><a href="#filters">Back to filters ↑</a></p><p>Distances run from Earth’s centre to the asteroid’s centre. Date labels compare the day in JPL’s first-observation field with the encounter’s TDB calendar day. The first observation used in a current orbit can be an image identified later. A same-day match leaves the order unknown unless an independent account gives more detail.</p><p class="sources"><a href="https://www.jpl.nasa.gov/news/tiny-asteroid-buzzes-by-earth-the-closest-flyby-on-record/" id="account">2020 QG discovery account ↗</a><a id="survey">Full JPL close-pass query ↗</a></p></section></main><footer>Part of <a href="https://coolcode.ca/">CoolCode</a> · <a href="./data/edition.json" download>Download this edition (.json)</a> <a href="https://coolcode.ca/report/?tool=flybyfiles" referrerpolicy="no-referrer">Report an issue</a></footer></body></html>
+  <figcaption>Read from left to right. The blue section ends at Earth’s approximate surface. The gap from there to the orange line shows how far above the surface the asteroid’s centre passed. The purple band shows the uncertainty in that distance and may be too narrow to see. Check the right edge for the scale, which changes between passes.</figcaption>
+</figure><h3>Check the orbit record</h3>
+<p>NASA’s Jet Propulsion Laboratory (JPL) gives encounter times in TDB, a time scale for solar system calculations. The comparison uses calendar dates only. Even when JPL’s Small-Body Database (SBDB) leaves the discovery date blank, a published account may tell us when observers spotted the asteroid.</p>
+<div class="table" id="facts" tabindex="0" role="region" aria-label="Orbit record"></div><p class="sources"><a href="https://ssd-api.jpl.nasa.gov/doc/cad.html" id="cad">Encounter record ↗</a><a href="https://ssd-api.jpl.nasa.gov/doc/sbdb.html" id="orbit">Orbit and discovery metadata ↗</a></p></section>
+<section id="compare"><h2>Compare the encounters</h2><p>Select an asteroid name to read its flyby. Compare the last two columns to see when the earliest measurement and the reported discovery fall on different sides of the pass. “Unreviewed” means Flyby Files has no separate account for that pass.</p><p id="breakdown"></p><p id="sample-result"></p><div class="table" id="rows" tabindex="0" role="region" aria-label="Matching encounters, scroll for more columns"></div><p><a href="#filters">Back to filters ↑</a></p><p>Table distances run from Earth’s centre to the asteroid’s centre. The discovery column uses reviewed accounts. The observation column compares calendar dates in the orbit record.</p><p class="sources"><a href="https://www.jpl.nasa.gov/news/tiny-asteroid-buzzes-by-earth-the-closest-flyby-on-record/" id="account">2020 QG discovery account ↗</a><a id="survey">Full JPL close-pass query ↗</a></p></section></main><footer>Part of <a href="https://coolcode.ca/">CoolCode</a> · <a href="./data/edition.json" download>Download this edition (.json)</a> <a href="https://coolcode.ca/report/?tool=flybyfiles" referrerpolicy="no-referrer">Report an issue</a></footer></body></html>
